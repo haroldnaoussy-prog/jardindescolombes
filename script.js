@@ -50,7 +50,7 @@ piste.addEventListener('keydown', e => {
 const materiel = {
   'Mobilier': [
     ['Chaise Napoléon blanche', 2, 'la chaise', 'chaise'],
-    ['Table ronde 8 places, 200 cm de diamètre', 10, 'la table', 'table-ronde'],
+    ['Table ronde 10 places, 200 cm de diamètre', 10, 'la table', 'table-ronde'],
     ['Table rectangulaire', 8, 'la table', 'table-rectangulaire'],
     ['Mange-debout', 7, "l'unité", 'mange-debout']
   ],
@@ -80,8 +80,7 @@ const materiel = {
     ['Chafing dish rond', 10, "l'unité", 'chafing-rond']
   ],
   'Sonorisation': [
-    ['Pack enceinte et micro', 45, 'le pack', 'pack-son'],
-    ['Configuration professionnelle complète', 430, "l'ensemble", 'pack-pro']
+    ['Sonorisation professionnelle complète', 400, "l'ensemble", 'pack-pro']
   ],
   'Décoration': [
     ['Centre de table', 5, "l'unité", 'centre-table'],
