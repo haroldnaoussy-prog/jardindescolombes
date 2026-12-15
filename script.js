@@ -46,7 +46,7 @@ piste.addEventListener('keydown', e => {
   if (pas) { e.preventDefault(); aller(rang() + pas); }
 });
 
-// Matériel : [nom, prix, unité, image]
+// Matériel : [nom, prix, unité, image, tailles]
 const materiel = {
   'Mobilier': [
     ['Chaise Napoléon blanche', 2, 'la chaise', 'chaise'],
@@ -55,9 +55,9 @@ const materiel = {
     ['Mange-debout', 7, "l'unité", 'mange-debout']
   ],
   'Vaisselle': [
-    ['Kit assiette, couverts et verre', 1, 'par personne, tarif kit', 'vaisselle'],
-    ['Assiette carrée blanche', 0.4, "l'assiette", 'assiette-carree'],
-    ['Assiette ronde à filet doré', 0.4, "l'assiette", 'assiette-ronde'],
+    ['Assiette carrée blanche', 0.4, "l'assiette", 'assiette-carree', ['grande', 'moyenne', 'petite']],
+    ['Assiette ronde à filet doré', 0.4, "l'assiette", 'assiette-ronde', ['grande', 'petite']],
+    ['Kit 2 assiettes, fourchette, couteau et cuillère', 1.5, 'par personne, tarif kit', 'vaisselle'],
     ['Fourchette dorée', 0.4, 'la pièce', 'fourchette-doree'],
     ['Couteau doré', 0.4, 'la pièce', 'couteau-dore'],
     ['Cuillère dorée', 0.4, 'la pièce', 'cuillere-doree'],
@@ -67,8 +67,8 @@ const materiel = {
   ],
   'Nappes et serviettes': [
     ['Nappe ronde blanche, 250 cm', 10, 'la nappe', 'nappe'],
-    ['Nappe ronde bleue, 250 cm', 10, 'la nappe', 'nappe-bleue'],
-    ['Nappe ronde dorée, 250 cm', 10, 'la nappe', 'nappe-doree'],
+    ['Nappe ronde bleue, 250 cm', 5, 'la nappe', 'nappe-bleue'],
+    ['Nappe ronde dorée, 250 cm', 8, 'la nappe', 'nappe-doree'],
     ['Nappe ronde noire, 250 cm', 10, 'la nappe', 'nappe-noire'],
     ['Nappe blanche pour mange-debout', 5, 'la nappe', 'nappe-mange-debout'],
     ['Serviette blanche, 50 × 50 cm', 1, 'la serviette', 'serviette-blanche'],
@@ -90,17 +90,18 @@ const materiel = {
     ['Arche décorative', 30, "l'arche", 'arche-vignette']
   ]
 };
-const articles = Object.values(materiel).flat();
+const articles = Object.values(materiel).flat().flatMap(([nom, prix, , , tailles]) => tailles ? tailles.map(t => [`${nom}, ${t}`, prix]) : [[nom, prix]]);
 let i = 0;
-$('liste').innerHTML = Object.entries(materiel).map(([groupe, lignes]) => `<h3>${groupe}</h3><div class="rayon">` + lignes.map(([nom, prix, unite, image]) => `
-  <div class="ligne">
-    <img src="images/mat-${image}.jpg" alt="" loading="lazy">
-    <p><b>${nom}</b><small>${euros(prix)} ${unite}</small></p>
-    <div class="qte">
+const compteur = nom => `<div class="qte">
       <button type="button" data-pas="-1" aria-label="Retirer : ${nom}">&minus;</button>
       <input id="q${i++}" type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Quantité : ${nom}">
       <button type="button" data-pas="1" aria-label="Ajouter : ${nom}">+</button>
-    </div>
+    </div>`;
+$('liste').innerHTML = Object.entries(materiel).map(([groupe, lignes]) => `<h3>${groupe}</h3><div class="rayon">` + lignes.map(([nom, prix, unite, image, tailles]) => `
+  <div class="ligne">
+    <img src="images/mat-${image}.jpg" alt="" loading="lazy">
+    <p><b>${nom}</b><small>${euros(prix)} ${unite}</small></p>
+    ${tailles ? tailles.map(t => `<div class="taille"><span>${t}</span>${compteur(`${nom}, ${t}`)}</div>`).join('') : compteur(nom)}
   </div>`).join('') + '</div>').join('');
 
 const quantites = [...document.querySelectorAll('.qte input')];
@@ -130,6 +131,14 @@ calculer();
 const auj = new Date();
 const min = [auj.getFullYear(), auj.getMonth() + 1, auj.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 $('date').min = $('jour').min = min;
+
+// Invités : les flèches vont de 10 en 10, un nombre exact tapé au clavier reste accepté
+$('envoyer').addEventListener('click', () => {
+  if (!Number($('invites').value)) $('invites').value = '';
+  $('invites').step = 'any';
+  setTimeout(() => $('invites').step = 10);
+});
+
 const enClair = v => v ? new Date(v + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'à définir';
 
 // Message prérempli selon l'événement choisi

@@ -91,6 +91,9 @@ figcaption { margin-top: 8px; font-size: .95rem; }
 .ligne b { display: block; font-weight: 500; line-height: 1.35; }
 .ligne small { color: #5E6455; }
 .qte { display: flex; justify-self: start; border: 1px solid #D9E3D6; border-radius: 2px; }
+.ligne:has(.taille) { grid-template-rows: auto; align-content: start; }
+.taille { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+.taille span { text-transform: capitalize; }
 .qte button { width: 44px; height: 44px; border: 0; background: #EAF0E7; color: #1C4D2E; font-size: 1.2rem; cursor: pointer; }
 .qte button:hover { background: #D9E3D6; }
 .qte input { width: 56px; border: 0; background: none; text-align: center; appearance: textfield; }
