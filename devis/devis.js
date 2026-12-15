@@ -77,7 +77,7 @@ const creerDevis = async ({ numero, client, lignes, precisions, conditions = [] 
     const m = y + h / 2 + 1.3;
     ecrire(q || '—', 131, m, 10.5, ENCRE, 'normal', 'center');
     ecrire(pu ? prix(pu) : '—', 164.3, m, 10.5, ENCRE, 'normal', 'right');
-    ecrire(pu ? prix(pu * q) : 'À chiffrer', 192.3, m, 10.5, ENCRE, 'bold', 'right');
+    ecrire(pu ? prix(pu * q) : q ? 'Compris' : 'À chiffrer', 192.3, m, 10.5, ENCRE, 'bold', 'right');
     y += h;
   });
   const total = Math.round(lignes.reduce((t, l) => t + (l.prix || 0) * l.q, 0) * 100) / 100;
