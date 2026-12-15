@@ -1,5 +1,5 @@
 // Création du devis en PDF, sur le modèle maison (Jardin des Colombes)
-const creerDevis = async ({ numero, client, lignes, precisions }) => {
+const creerDevis = async ({ numero, client, lignes, precisions, conditions = [] }) => {
   const lire = async f => {
     const octets = new Uint8Array(await (await fetch('devis/' + f)).arrayBuffer());
     let s = '';
@@ -99,13 +99,14 @@ const creerDevis = async ({ numero, client, lignes, precisions }) => {
 
   // Conditions et signatures, gardées ensemble
   y += 4;
-  place(65);
+  place(65 + conditions.length * 12);
   titre('CONDITIONS & MODALITÉS');
   const yCaution = y + 6.9;
   fiche([
     ['Acompte à la signature', !total ? 'À préciser' : total < 50 ? 'Pas d’acompte, total inférieur à 50 €' : `50 % du montant total, soit ${prix(total / 2)} pour réserver`],
     ['Caution', ''],
-    ['Mode de règlement', 'Carte bancaire, espèces ou virement']
+    ['Mode de règlement', 'Carte bancaire, espèces ou virement'],
+    ...conditions
   ]);
   const caution = new jspdf.AcroForm.TextField();
   Object.assign(caution, { fieldName: 'caution', Rect: [64, yCaution + .5, 60, 5.6], fontSize: 10.5, fontName: 'helvetica', value: '' });
