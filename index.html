@@ -19,7 +19,6 @@
   <meta property="og:image:alt" content="La salle du Jardin des Colombes dressée pour une réception">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -241,7 +240,7 @@
       <p id="joint" class="large" hidden></p>
       <input id="miel" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="bouton large" id="envoyer" type="submit">Envoyer ma demande</button>
-      <small class="large">Vos informations servent uniquement à vous recontacter et à préparer votre devis.</small>
+      <small class="large">Vos informations servent uniquement à vous recontacter et à préparer votre devis. <a href="#mentions">En savoir plus</a></small>
       <p id="merci" class="large" role="status" hidden></p>
       <div id="pret" class="large" hidden>
         <p role="alert">L'envoi automatique n'a pas abouti. Votre demande est prête, vous pouvez nous l'envoyer vous-même :</p>
@@ -259,7 +258,11 @@
   <nav aria-label="Pied de page">
     <a href="#salle">La salle</a><a href="#services">Services</a><a href="#materiel">Matériel</a><a href="#avis">Avis</a><a href="#questions">Questions</a><a href="#visite">Prendre rendez-vous</a>
   </nav>
-  <details><summary>Mentions légales</summary><p>J.D.C., SAS. 29 rue Lavoisier, 95220 Herblay. SIRET 793 442 823 00019. TVA FR85 793 442 823. Contact : jardindescolombes@gmail.com, 01 72 53 70 09.</p></details>
+  <details id="mentions"><summary>Mentions légales</summary>
+    <p>J.D.C., SAS au capital de 20 000 €. 29 rue Lavoisier, 95220 Herblay-sur-Seine. RCS Pontoise 793 442 823. TVA FR85 793 442 823. Contact : jardindescolombes@gmail.com, 01 72 53 70 09. Directeur de la publication : Louis Gobert Naoussy.</p>
+    <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, +1 877 448 4820.</p>
+    <p>Vos données : J.D.C. les utilise pour répondre à votre demande et préparer votre devis. Elles passent par nos outils de messagerie et d'hébergement, parfois hors d'Europe, et sont gardées 3 ans au plus, sauf contrat. Pour les consulter, les corriger, les effacer ou vous y opposer, écrivez-nous. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+  </details>
 </footer>
 
 <script src="devis/devis.js"></script>

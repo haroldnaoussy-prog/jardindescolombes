@@ -1,3 +1,8 @@
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url("polices/cormorant-garamond-500.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url("polices/cormorant-garamond-600.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-weight: 400; font-display: swap; src: url("polices/work-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-weight: 500; font-display: swap; src: url("polices/work-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-weight: 600; font-display: swap; src: url("polices/work-sans-600.woff2") format("woff2"); }
 * { box-sizing: border-box; min-width: 0; }
 html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { margin: 0; background: #F7F9F5; color: #23291F; font: 17px/1.6 "Work Sans", Arial, sans-serif; overflow-x: clip; }
@@ -174,7 +179,8 @@ footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px
 footer nav a { padding: 10px 0; text-decoration: none; }
 footer nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 footer details { grid-column: 1 / -1; font-size: .95rem; color: #D9E3D6; }
-footer details p { margin-top: 8px; }
+footer summary { min-height: 44px; align-content: center; }
+footer details p { max-width: 95ch; margin-top: 8px; }
 
 /* Décor de fond, derrière le contenu : branches et colombes */
 section, footer, #chiffres { position: relative; isolation: isolate; overflow: clip; }

@@ -318,3 +318,6 @@ $('copier').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('texte').textContent); $('copier').textContent = 'Texte copié'; }
   catch { getSelection().selectAllChildren($('texte')); $('copier').textContent = 'Texte sélectionné, faites Ctrl + C'; }
 });
+
+// Le lien du formulaire ouvre les mentions légales
+document.querySelector('a[href="#mentions"]').addEventListener('click', () => { $('mentions').open = true; });
