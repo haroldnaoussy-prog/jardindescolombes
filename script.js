@@ -147,7 +147,7 @@ const jourChoisi = () => new Date($('date').value + 'T12:00');
 const tarifSalle = () => $('date').value ? TARIFS[jourChoisi().getDay()] : 2000;
 
 // Rappel sous les dates : tarif du jour choisi, ou règles de retrait du matériel
-const RETRAIT = "Retrait à Herblay : vous récupérez le matériel la veille de l'événement au plus tôt et vous le rendez le lendemain au plus tard. Le retour un dimanche est possible, sur demande auprès des responsables.";
+const RETRAIT = "Retrait à Herblay : vous récupérez le matériel la veille de l'événement au plus tôt et vous le rendez le lendemain au plus tard. Si le lendemain est un dimanche, vous le rendez le lundi, ou le dimanche sur demande auprès des responsables.";
 const rappeler = () => {
   const texte = $('type').value === 'Location de matériel' ? RETRAIT
     : $('date').value ? `Salle seule le ${jourChoisi().toLocaleDateString('fr-FR', { weekday: 'long' })} : à partir de ${euros(tarifSalle())} TTC.` : '';
@@ -185,7 +185,7 @@ Sonorisation et micro (oui ou non) :`,
 Retrait à Herblay ou livraison :
 Adresse de livraison :
 Date de retrait (la veille au plus tôt) ou de livraison :
-Date de retour (le lendemain au plus tard) :
+Date de retour (le lendemain, ou le lundi après un samedi) :
 Retour un dimanche, sur demande (oui ou non) :`,
   'Autre': `Bonjour, je souhaite organiser :
 Repas assis ou cocktail :
@@ -238,7 +238,7 @@ const contenuDevis = (d, numero) => {
       ['Téléphone', d['Téléphone']],
       ['Email', $('mail').value || '—']
     ],
-    conditions: location ? [['Retrait et retour', 'En cas de retrait à Herblay : la veille de l’événement au plus tôt, retour le lendemain au plus tard. Retour un dimanche possible, sur demande auprès des responsables.']] : [],
+    conditions: location ? [['Retrait et retour', 'En cas de retrait à Herblay : la veille de l’événement au plus tôt, retour le lendemain au plus tard. Si le lendemain est un dimanche : retour le lundi, ou le dimanche sur demande auprès des responsables.']] : [],
     lignes: lignes.length ? lignes : [{ nom: 'Matériel à préciser avec le client', prix: 0, q: 0 }],
     precisions: precisions().filter(l => !/^(Société|Adresse de livraison) :/.test(l) && !Object.values(MODELES).some(m => m.startsWith(l)))
   };
