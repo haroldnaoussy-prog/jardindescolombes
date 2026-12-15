@@ -65,6 +65,7 @@ dd { font: 600 clamp(2.2rem, 4vw, 3.2rem)/1.1 "Cormorant Garamond", Georgia, ser
 #fleches button:hover { background: #123A22; }
 #inclus { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 52px; padding-top: 24px; border-top: 1px solid #D9E3D6; color: #1C4D2E; font-weight: 500; }
 #prix { margin-top: 52px; font-size: 1.6rem; color: #1C4D2E; }
+#prix + p { margin-top: 10px; }
 #tarifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; margin-top: 18px; }
 #tarifs dd { color: #1C4D2E; }
 

@@ -90,6 +90,9 @@ const materiel = {
     ['Arche décorative', 30, "l'arche", 'arche-vignette']
   ]
 };
+// Chaises et tables : comprises quand la salle est louée
+const comprise = nom => /^(Chaise|Table) /.test(nom);
+const avecSalle = () => !['', 'Location de matériel'].includes($('type').value);
 const articles = Object.values(materiel).flat().flatMap(([nom, prix, , , tailles]) => tailles ? tailles.map(t => [`${nom}, ${t}`, prix]) : [[nom, prix]]);
 let i = 0;
 const compteur = nom => `<div class="qte">
@@ -100,13 +103,13 @@ const compteur = nom => `<div class="qte">
 $('liste').innerHTML = Object.entries(materiel).map(([groupe, lignes]) => `<h3>${groupe}</h3><div class="rayon">` + lignes.map(([nom, prix, unite, image, tailles]) => `
   <div class="ligne">
     <img src="images/mat-${image}.jpg" alt="" loading="lazy">
-    <p><b>${nom}</b><small>${euros(prix)} ${unite}</small></p>
+    <p><b>${nom}</b><small>${euros(prix)} ${unite}${comprise(nom) ? ', comprise avec la salle' : ''}</small></p>
     ${tailles ? tailles.map(t => `<div class="taille"><span>${t}</span>${compteur(`${nom}, ${t}`)}</div>`).join('') : compteur(nom)}
   </div>`).join('') + '</div>').join('');
 
 const quantites = [...document.querySelectorAll('.qte input')];
-const choix = () => articles.map(([nom, prix], n) => ({ nom, prix, q: Math.min(999, Math.max(0, parseInt(quantites[n].value) || 0)) })).filter(a => a.q);
-const cout = a => euros(a.prix * a.q);
+const choix = () => articles.map(([nom, prix], n) => ({ nom, prix: comprise(nom) && avecSalle() ? 0 : prix, q: Math.min(999, Math.max(0, parseInt(quantites[n].value) || 0)) })).filter(a => a.q);
+const cout = a => a.prix ? euros(a.prix * a.q) : 'compris';
 const somme = () => choix().reduce((t, a) => t + a.prix * a.q, 0);
 
 const calculer = () => {
@@ -114,7 +117,7 @@ const calculer = () => {
   $('panier').innerHTML = liste.map(a => `<li>${a.nom} × ${a.q}<span>${cout(a)}</span></li>`).join('') || '<li>Aucun article pour le moment</li>';
   $('total').textContent = 'Total : ' + euros(somme());
   $('vider').hidden = $('joint').hidden = !liste.length;
-  $('joint').textContent = `Matériel joint à la demande : ${liste.map(a => `${a.q} × ${a.nom}`).join(' ; ')}. Total indicatif : ${euros(somme())}.`;
+  $('joint').textContent = `Matériel joint à la demande : ${liste.map(a => `${a.q} × ${a.nom}${a.prix ? '' : ' (compris avec la salle)'}`).join(' ; ')}. Total indicatif : ${euros(somme())}.`;
   $('pret').hidden = true;
 };
 $('liste').addEventListener('click', e => {
@@ -141,7 +144,7 @@ $('envoyer').addEventListener('click', () => {
 
 const enClair = v => v ? new Date(v + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'à définir';
 
-// Salle seule : tarif de départ selon le jour, de dimanche à samedi
+// Salle, chaises et tables comprises : tarif de départ selon le jour, de dimanche à samedi
 const TARIFS = [2500, 2000, 2000, 2000, 2000, 2500, 3500];
 const jourChoisi = () => new Date($('date').value + 'T12:00');
 const tarifSalle = () => $('date').value ? TARIFS[jourChoisi().getDay()] : 2000;
@@ -150,11 +153,12 @@ const tarifSalle = () => $('date').value ? TARIFS[jourChoisi().getDay()] : 2000;
 const RETRAIT = "Retrait à Herblay : vous récupérez le matériel la veille de l'événement au plus tôt et vous le rendez le lendemain au plus tard. Si le lendemain est un dimanche, vous le rendez le lundi, ou le dimanche sur demande auprès des responsables.";
 const rappeler = () => {
   const texte = $('type').value === 'Location de matériel' ? RETRAIT
-    : $('date').value ? `Salle seule le ${jourChoisi().toLocaleDateString('fr-FR', { weekday: 'long' })} : à partir de ${euros(tarifSalle())} TTC.` : '';
+    : $('date').value ? `Salle le ${jourChoisi().toLocaleDateString('fr-FR', { weekday: 'long' })} : à partir de ${euros(tarifSalle())} TTC, chaises et tables comprises.` : '';
   $('rappel').textContent = texte;
   $('rappel').hidden = !texte;
 };
 ['type', 'date'].forEach(id => $(id).addEventListener('change', rappeler));
+$('type').addEventListener('change', calculer);
 
 // Message prérempli selon l'événement choisi
 const MODELES = {
@@ -225,7 +229,7 @@ const lireDemande = numero => {
 const contenuDevis = (d, numero) => {
   const location = d['Événement'] === 'Location de matériel';
   const lignes = [
-    ...(location ? [] : [{ nom: 'Location de la salle seule', note: ($('date').value ? `Tarif de départ du ${jourChoisi().toLocaleDateString('fr-FR', { weekday: 'long' })}` : 'Tarif de départ en semaine (vendredi et dimanche 2 500 €, samedi 3 500 €)') + ', à ajuster selon les services choisis (traiteur, décoration, musique)', prix: tarifSalle(), q: 1 }]),
+    ...(location ? [] : [{ nom: 'Location de la salle, chaises et tables comprises', note: ($('date').value ? `Tarif de départ du ${jourChoisi().toLocaleDateString('fr-FR', { weekday: 'long' })}` : 'Tarif de départ en semaine (vendredi et dimanche 2 500 €, samedi 3 500 €)') + ', à ajuster selon les services choisis. Décoration, traiteur et reste du matériel en supplément.', prix: tarifSalle(), q: 1 }]),
     ...choix()
   ];
   return {
