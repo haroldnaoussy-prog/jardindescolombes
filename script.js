@@ -222,27 +222,18 @@ const charger = src => new Promise((ok, ko) => {
   document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: ko }));
 });
 
-// Envoi par e-mail via FormSubmit (adresse à activer une fois, au premier envoi).
-// Le formulaire part dans un cadre caché ; l'arrivée sur merci.html confirme l'envoi.
-const envoyer = (champs, devis) => new Promise((ok, ko) => {
-  const cadre = Object.assign(document.createElement('iframe'), { name: 'envoi-devis', hidden: true });
-  const form = Object.assign(document.createElement('form'), { action: 'https://formsubmit.co/' + ADRESSE, method: 'POST', enctype: 'multipart/form-data', target: 'envoi-devis', hidden: true });
-  Object.entries(champs).forEach(([name, value]) => form.append(Object.assign(document.createElement('input'), { type: 'hidden', name, value })));
-  if (devis) {
-    const fichiers = new DataTransfer();
-    fichiers.items.add(devis);
-    form.append(Object.assign(document.createElement('input'), { type: 'file', name: 'attachment', files: fichiers.files }));
-  }
-  const finir = suite => { clearTimeout(limite); cadre.remove(); form.remove(); suite(); };
-  const limite = setTimeout(() => finir(() => ko(new Error('Délai dépassé'))), 30000);
-  document.body.append(cadre, form);
-  cadre.addEventListener('load', () => {
-    let page = '';
-    try { page = cadre.contentWindow.location.href; } catch {}
-    if (page !== 'about:blank') finir(() => page.includes('merci.html') ? ok() : ko(new Error('Envoi refusé')));
-  });
-  form.submit();
+// Envoi par e-mail via le script Google du Jardin des Colombes (relais Gmail)
+const RELAIS = 'https://script.google.com/macros/s/AKfycbyHyorhBuC_V8RLBOjxK5sDA7KWANFONwWtpVeRlU7Ea_3bmUDV74-q8S6ktMYKn7yB/exec';
+const enBase64 = fichier => new Promise((ok, ko) => {
+  const lecteur = new FileReader();
+  lecteur.onload = () => ok(lecteur.result.split(',')[1]);
+  lecteur.onerror = ko;
+  lecteur.readAsDataURL(fichier);
 });
+const envoyer = async envoi => {
+  const r = await fetch(RELAIS, { method: 'POST', body: JSON.stringify(envoi), signal: AbortSignal.timeout(30000) });
+  if (!(await r.json()).ok) throw new Error('Envoi refusé');
+};
 
 $('demande').addEventListener('input', () => $('pret').hidden = $('merci').hidden = true);
 $('demande').addEventListener('submit', async e => {
@@ -254,22 +245,14 @@ $('demande').addEventListener('submit', async e => {
   $('pret').hidden = $('merci').hidden = true;
   $('envoyer').disabled = true;
   $('envoyer').textContent = 'Envoi en cours…';
-  let devis = null;
+  const envoi = { sujet, champs: demande, repondreA: $('mail').value };
   try {
     await charger('devis/jspdf.umd.min.js');
-    const pdf = await creerDevis(contenuDevis(demande, numero));
-    const nom = demande['Nom'].normalize('NFD').replace(/[^\w ]/g, '').trim().replace(/ +/g, '_');
-    devis = new File([pdf], `Devis_${nom || 'client'}_${numero}.pdf`, { type: 'application/pdf' });
+    envoi.pdf = await enBase64(await creerDevis(contenuDevis(demande, numero)));
+    envoi.fichier = `Devis_${demande['Nom'].normalize('NFD').replace(/[^\w ]/g, '').trim().replace(/ +/g, '_') || 'client'}_${numero}.pdf`;
   } catch {} // sans PDF, la demande part quand même
   try {
-    await envoyer({
-      ...demande,
-      _subject: sujet,
-      _template: 'table',
-      _captcha: 'false',
-      _next: new URL('merci.html', location.href).href,
-      ...($('mail').value && { _replyto: $('mail').value })
-    }, devis);
+    await envoyer(envoi);
     $('demande').reset();
     quantites.forEach(c => c.value = 0);
     calculer();
