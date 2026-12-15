@@ -1,102 +1,225 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Le Jardin des Colombes — Salle de réception à Herblay</title>
-    <link href="style.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Jardin des Colombes</title>
+  <meta name="claude:search" content="Site vitrine du Jardin des Colombes, salle de réception à Herblay dans le Val-d'Oise. On y découvre la salle et la terrasse, les services, le matériel à louer avec un total calculé en direct, et on envoie une demande de visite. Style vert profond et blanc, vidéo plein écran à l'accueil, titres en Cormorant Garamond.">
+  <meta name="description" content="Salle de réception à Herblay (95) : 350 m², jusqu'à 250 invités assis, terrasse, traiteur, décoration et location de matériel.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <header class="site-header">
-        <nav>
-            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo Le Jardin des Colombes">Le Jardin des Colombes</a>
-            <div class="nav-liens">
-                <a href="index.html" class="actif">Accueil</a>
-                <a href="salles.html">Salles</a>
-                <a href="location-materiel.html">Location de matériel</a>
-                <a href="contact.html">Contact</a>
-            </div>
-        </nav>
-    </header>
 
-    <main>
-        <section class="hero">
-            <p class="eyebrow">Herblay, Val-d'Oise</p>
-            <h1>Un jardin, une salle, vos souvenirs.</h1>
-            <p class="hero-texte">
-                Le Jardin des Colombes vous accueille rue Lavoisier à Herblay pour
-                vos mariages, anniversaires et événements professionnels. Un cadre
-                élégant et rénové, pensé pour que chaque moment compte.
-            </p>
-            <div class="hero-actions">
-                <a href="salles.html" class="bouton bouton-plein">Découvrir la salle</a>
-                <a href="contact.html" class="bouton bouton-contour">Nous contacter</a>
-            </div>
-        </section>
+<header id="entete">
+  <a class="logo" href="#accueil">
+    <img class="blanc" src="images/logo-blanc.png" alt="" width="592" height="400">
+    <img class="couleur" src="images/logo.png" alt="" width="592" height="400">
+    <span>Le Jardin des Colombes</span>
+  </a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#salle">La salle</a>
+    <a href="#services">Services</a>
+    <a href="#materiel">Matériel</a>
+    <a href="#avis">Avis</a>
+    <a href="#questions">Questions</a>
+    <a class="bouton" href="#visite">Prendre rendez-vous</a>
+  </nav>
+</header>
 
-        <section>
-            <div class="grille-cartes">
-                <div class="carte">
-                    <h3>350 m²</h3>
-                    <p>Un espace privatisable réparti en deux salles lumineuses, pour recevoir vos invités dans le confort.</p>
-                </div>
-                <div class="carte">
-                    <h3>Jusqu'à 350 invités</h3>
-                    <p>250 personnes en format assis, 350 en format cocktail. De l'intime au grand rassemblement.</p>
-                </div>
-                <div class="carte">
-                    <h3>Climatisée &amp; sonorisée</h3>
-                    <p>Une salle équipée d'un système son de qualité et climatisée, pour un confort en toute saison.</p>
-                </div>
-            </div>
-        </section>
+<main>
+<section id="accueil">
+  <video id="film" autoplay muted loop playsinline poster="images/accueil.jpg" aria-label="Images d'ambiance de mariage">
+    <source src="video/accueil.mp4" type="video/mp4">
+  </video>
+  <div>
+    <h1>Un jardin,<br>une salle,<br>vos souvenirs.</h1>
+    <p>Salle de réception à Herblay, dans le Val-d'Oise, pour vos mariages, anniversaires, baptêmes et événements professionnels.</p>
+    <a class="bouton clair" href="#visite">Prendre rendez-vous</a>
+    <a class="bouton trait" href="#salle">Voir la salle</a>
+  </div>
+  <button id="pause" type="button">Mettre la vidéo en pause</button>
+</section>
 
-        <section class="section-video">
-            <p class="eyebrow">En vidéo</p>
-            <h2>Visitez la salle</h2>
+<dl id="chiffres">
+  <div><dt>de salle climatisée</dt><dd>350 m²</dd></div>
+  <div><dt>invités à table</dt><dd>250</dd></div>
+  <div><dt>invités en cocktail</dt><dd>350</dd></div>
+  <div><dt>TTC, location de la salle seule</dt><dd>dès 2 000 €</dd></div>
+</dl>
 
-            <div class="video-conteneur">
-                <video controls autoplay muted loop playsinline poster="images/logo.jpg">
-                    <source src="video/video_accueil.mp4" type="video/mp4">
-                </video>
-            </div>
-        </section>
+<section id="salle">
+  <h2>La salle et sa terrasse</h2>
+  <div id="piste" tabindex="0" role="group" aria-label="Les espaces du Jardin des Colombes">
+    <article>
+      <div>
+        <h3>La salle de réception</h3>
+        <p>350 m² climatisés, ouverts à la lumière du jour. Les tables rondes accueillent jusqu'à 250 invités, et le format cocktail va jusqu'à 350. Le soir, les voilages s'illuminent sur toute la longueur des murs.</p>
+        <a class="bouton" href="#visite">Visiter la salle</a>
+      </div>
+      <img src="images/salle-lilas.jpg" alt="Salle dressée en ivoire et lilas, murs habillés de voilages lumineux">
+    </article>
+    <article>
+      <div>
+        <h3>La scène et la piste de danse</h3>
+        <p>Le système son est déjà en place et la salle laisse l'espace qu'il faut à un orchestre, un DJ et vos danseurs.</p>
+        <p>Vous venez avec vos musiciens ou vous nous demandez de nous en charger : rien n'est imposé.</p>
+        <a class="bouton" href="#visite">Visiter la salle</a>
+      </div>
+      <img src="images/salle-concert.jpg" alt="Instruments installés face aux tables, éclairages colorés et DJ au fond de la salle" loading="lazy">
+    </article>
+    <article>
+      <div>
+        <h3>La terrasse</h3>
+        <p>Entre les bambous et les stores rayés, c'est l'endroit du vin d'honneur et du cocktail d'accueil, au plus près de la salle.</p>
+        <p>Une cérémonie laïque peut aussi se tenir sur place, avant de passer à table.</p>
+        <a class="bouton" href="#visite">Visiter la terrasse</a>
+      </div>
+      <img src="images/terrasse.jpg" alt="Terrasse avec fauteuils tressés, bambous en bacs et stores rayés" loading="lazy">
+    </article>
+  </div>
+  <div id="fleches">
+    <button type="button" id="prec" aria-label="Espace précédent">&#8592;</button>
+    <p id="rang" aria-live="polite">1 sur 3</p>
+    <button type="button" id="suiv" aria-label="Espace suivant">&#8594;</button>
+  </div>
+  <ul id="inclus">
+    <li>Parking gratuit</li><li>Accès PMR</li><li>Cuisine pour le traiteur</li><li>Climatisation</li><li>Sonorisation</li><li>Espace jeux pour enfants</li>
+  </ul>
+</section>
 
+<section id="services">
+  <h2>Vous recevez, nous préparons</h2>
+  <div class="trois">
+    <article>
+      <img src="images/decoration.jpg" alt="Arche dorée et voilages blancs" loading="lazy">
+      <h3>Décoration</h3>
+      <p>Nous habillons la salle selon votre thème et vos couleurs : voilages, nappes, centres de table, arche.</p>
+    </article>
+    <article>
+      <img src="images/traiteur.jpg" alt="Assiette et couverts dorés sur une table dressée" loading="lazy">
+      <h3>Traiteur</h3>
+      <p>Cuisine traditionnelle ou du monde, avec des menus végétariens et halal. Vous pouvez aussi venir avec votre propre traiteur.</p>
+    </article>
+    <article>
+      <img src="images/scene.jpg" alt="Scène avec micros, clavier et projecteurs" loading="lazy">
+      <h3>Son et lumière</h3>
+      <p>Enceintes, micros et éclairages d'ambiance, du discours des témoins jusqu'à la dernière danse.</p>
+    </article>
+  </div>
+</section>
 
-        <section class="section-centree">
-            <div class="diviseur">
-                <svg viewBox="0 0 46 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M2 20C10 8 18 6 23 14C28 6 36 8 44 20" stroke-width="1.4" stroke-linecap="round"/>
-                    <circle cx="23" cy="12" r="2" fill="#3F5C42" stroke="none"/>
-                </svg>
-            </div>
-            <h2>Envie de visiter ?</h2>
-            <p class="hero-texte">
-                Prenons rendez-vous pour vous faire découvrir le Jardin des Colombes
-                et discuter de votre projet.
-            </p>
-            <a href="contact.html" class="bouton bouton-plein">Nous contacter</a>
-        </section>
-    </main>
+<section id="couleurs">
+  <div>
+    <h2>La même salle, à vos couleurs</h2>
+    <p>Quatre réceptions, un seul lieu. Dites-nous les teintes que vous avez en tête, nous partons de là.</p>
+  </div>
+  <figure><img src="images/salle-tropicale.jpg" alt="Tables rondes blanches, fleurs tropicales et nœuds chocolat" loading="lazy"><figcaption>Chocolat et fleurs tropicales</figcaption></figure>
+  <figure><img src="images/salle-violet.jpg" alt="Allée centrale, nœuds violets et serviettes vert anis" loading="lazy"><figcaption>Violet et vert anis</figcaption></figure>
+  <figure><img src="images/salle-rouge.jpg" alt="Chaises blanches nouées de rouge autour de tables rondes" loading="lazy"><figcaption>Rouge et blanc</figcaption></figure>
+  <figure><img src="images/salle-fleurs.jpg" alt="Table d'honneur fleurie, chemin de table lilas" loading="lazy"><figcaption>Ivoire et lilas</figcaption></figure>
+</section>
 
-    <footer class="site-footer">
-        <div class="footer-bloc">
-            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo Le Jardin des Colombes">Le Jardin des Colombes</a>
-            <p>29 rue Lavoisier, 95220 Herblay</p>
-            <p>Accès autoroute A15, gare SNCF à proximité</p>
-        </div>
-        <div class="footer-bloc">
-            <h4>Navigation</h4>
-            <p><a href="salles.html">Salles</a></p>
-            <p><a href="location-materiel.html">Location de matériel</a></p>
-            <p><a href="contact.html">Contact</a></p>
-        </div>
-    </footer>
+<section id="materiel">
+  <h2>Louer du matériel</h2>
+  <p>Pour une réception ici ou ailleurs. Indiquez vos quantités, le total se calcule au fur et à mesure.</p>
+  <div class="deux">
+    <div id="liste"></div>
+    <aside>
+      <h3>Votre sélection</h3>
+      <ul id="panier"></ul>
+      <p id="total" aria-live="polite"></p>
+      <a class="bouton clair" href="#visite">Joindre à ma demande</a>
+      <button type="button" id="vider">Tout effacer</button>
+      <small>Tarifs TTC donnés à titre indicatif, confirmés par devis selon la date et les quantités.</small>
+      <small>Une caution est demandée. Son montant est fixé sur le devis, selon les quantités louées.</small>
+    </aside>
+  </div>
+</section>
+
+<section id="avis">
+  <h2>Ce qu'en disent nos clients</h2>
+  <div id="notes">
+    <p><b>4,0 sur 5</b>198 avis Google, dont 148 à 4 ou 5 étoiles</p>
+    <p><b>4,9 sur 5</b>3 avis sur 1001 Salles</p>
+  </div>
+  <div class="trois">
+    <figure><blockquote>« Tout était nickel de l'accueil à la salle. Très satisfaite. »</blockquote><figcaption><b>Saleem Z.</b> 5&nbsp;sur&nbsp;5, visite en février 2026</figcaption></figure>
+    <figure><blockquote>« Une salle immense et majestueuse »</blockquote><figcaption><b>Benoit F.</b> 5&nbsp;sur&nbsp;5, visite en mars 2025</figcaption></figure>
+    <figure><blockquote>« Salle très sympa pour organisation d'anniversaire ou autre »</blockquote><figcaption><b>Vaness</b> 4&nbsp;sur&nbsp;5, visite en mars 2023</figcaption></figure>
+    <figure><blockquote>« Le personnel est très professionnel et accueillant. »</blockquote><figcaption><b>Benoit P.</b> 4&nbsp;sur&nbsp;5, visite en août 2022</figcaption></figure>
+    <figure><blockquote>« Accueillant, convivial, exceptionnel. Je le recommande vivement »</blockquote><figcaption><b>Alain T.</b> 5&nbsp;sur&nbsp;5, visite en mars 2022</figcaption></figure>
+    <figure><blockquote>« Bel endroit pour se détendre belle terrasse et super espace dancing »</blockquote><figcaption><b>Annie G.</b> 4&nbsp;sur&nbsp;5, visite en juillet 2020</figcaption></figure>
+  </div>
+  <p id="liens"><a class="bouton" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Jardin+des+Colombes+Herblay&amp;query_place_id=ChIJo2oZ45Fg5kcRhrQfLzNA9yg">Lire les 198 avis Google</a> <a class="bouton trait" href="https://search.google.com/local/writereview?placeid=ChIJo2oZ45Fg5kcRhrQfLzNA9yg">Laisser un avis</a></p>
+  <h3>Les avis 1001 Salles en résumé</h3>
+  <div class="trois">
+    <article><p><b>Emmanuelle</b> retient l'accueil, le cocktail en terrasse, la décoration et un repas au bon rapport qualité-prix.</p><small>4,8&nbsp;sur&nbsp;5, mariage en septembre 2024</small></article>
+    <article><p><b>Cécile</b> a vu son anniversaire entièrement pris en charge. Elle cite la cuisine, la décoration et la propreté des lieux.</p><small>5&nbsp;sur&nbsp;5, anniversaire en juillet 2023</small></article>
+    <article><p><b>Myriam</b> a aimé la cuisine, l'ambiance de fête et le service, et recommande de réserver sans hésiter.</p><small>5&nbsp;sur&nbsp;5, anniversaire en juin 2023</small></article>
+  </div>
+  <small>Extraits choisis parmi les avis publiés sur Google et <a href="https://www.1001salles.com/mariage/le-jardin-des-colombes.aspx">1001 Salles</a>. Notes relevées en décembre 2026.</small>
+</section>
+
+<section id="questions">
+  <h2>Questions fréquentes</h2>
+  <div>
+    <details open><summary>Combien coûte la location ?</summary><p>La salle seule se loue à partir de 2 000 € TTC. Le tarif dépend de la date, du nombre d'invités et des services choisis. Vous recevez un devis personnalisé après la visite.</p></details>
+    <details><summary>Peut-on venir avec son propre traiteur ?</summary><p>Oui. Le choix du traiteur est libre et une cuisine est à sa disposition. Vous pouvez aussi apporter vos boissons et votre gâteau. Si vous préférez tout confier à une seule équipe, nous proposons notre service traiteur.</p></details>
+    <details><summary>Combien d'invités pouvez-vous recevoir ?</summary><p>Jusqu'à 250 personnes à table et 350 en format cocktail.</p></details>
+    <details><summary>La décoration est-elle comprise ?</summary><p>Elle fait l'objet d'un devis à part, selon votre thème. Vous pouvez aussi décorer vous-même ou louer seulement quelques éléments dans la rubrique Matériel.</p></details>
+    <details><summary>Comment se passe la location de matériel ?</summary><p>Vous retirez le matériel à Herblay, ou nous étudions la livraison avec vous. Une pièce d'identité et une caution sont demandées. Le matériel se rend à la date prévue, et toute casse ou perte est facturée.</p></details>
+    <details><summary>Comment venir ?</summary><p>En voiture, par l'A15, sortie 5.1 en venant de Paris : nous sommes à moins d'un kilomètre, et le parking est gratuit. En train, la gare SNCF est à 2 km. Des hôtels Première Classe et B&amp;B se trouvent à proximité pour vos invités.</p></details>
+    <details><summary>Comment régler ?</summary><p>Par carte bancaire, en espèces ou par virement. Pour la location de matériel, une caution est demandée : son montant est fixé sur le devis, selon les quantités louées.</p></details>
+  </div>
+</section>
+
+<section id="visite">
+  <div class="deux">
+    <div>
+      <h2>Envie de visiter ?</h2>
+      <p>Choisissez le jour qui vous arrange. Nous vous rappelons pour confirmer l'heure et parler de votre projet.</p>
+      <address>
+        <a href="tel:+33172537009">01 72 53 70 09</a>
+        <a href="mailto:jardindescolombes@gmail.com">jardindescolombes@gmail.com</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=29+rue+Lavoisier+95220+Herblay">29 rue Lavoisier, 95220 Herblay</a>
+      </address>
+    </div>
+    <form id="demande">
+      <label class="large">Nom<input id="nom" required autocomplete="name"></label>
+      <label>Téléphone<input id="tel" type="tel" required autocomplete="tel"></label>
+      <label>E-mail (facultatif)<input id="mail" type="email" autocomplete="email"></label>
+      <label>Votre événement<select id="type"><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Événement professionnel</option><option>Location de matériel</option><option>Autre</option></select></label>
+      <label>Nombre d'invités<input id="invites" type="number" min="1" max="350" inputmode="numeric"></label>
+      <label>Date de l'événement<input id="date" type="date"></label>
+      <label>Jour de visite souhaité<input id="jour" type="date"></label>
+      <label class="large">Votre message<textarea id="message" rows="3"></textarea></label>
+      <p id="joint" class="large" hidden></p>
+      <input id="miel" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="bouton large" id="envoyer" type="submit">Envoyer ma demande</button>
+      <small class="large">Vos informations servent uniquement à vous recontacter. L'envoi passe par le service FormSubmit, qui les conserve 30 jours.</small>
+      <p id="merci" class="large" role="status" hidden></p>
+      <div id="pret" class="large" hidden>
+        <p role="alert">L'envoi automatique n'a pas abouti. Votre demande est prête, vous pouvez nous l'envoyer vous-même :</p>
+        <pre id="texte"></pre>
+        <a class="bouton" id="envoi" href="mailto:jardindescolombes@gmail.com">Ouvrir dans ma messagerie</a>
+        <button class="bouton trait" id="copier" type="button">Copier le texte</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#accueil"><img src="images/logo-blanc.png" alt="" width="592" height="400"><span>Le Jardin des Colombes</span></a>
+  <nav aria-label="Pied de page">
+    <a href="#salle">La salle</a><a href="#services">Services</a><a href="#materiel">Matériel</a><a href="#avis">Avis</a><a href="#questions">Questions</a><a href="#visite">Prendre rendez-vous</a>
+  </nav>
+  <details><summary>Mentions légales</summary><p>J.D.C., SAS. 29 rue Lavoisier, 95220 Herblay. SIRET 793 442 823 00019. TVA FR85 793 442 823. Contact : jardindescolombes@gmail.com, 01 72 53 70 09.</p></details>
+</footer>
+
+<script src="script.js"></script>
 </body>
-
 </html>
