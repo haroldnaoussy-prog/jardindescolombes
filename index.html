@@ -191,11 +191,11 @@
       <label class="large">Nom<input id="nom" required autocomplete="name"></label>
       <label>Téléphone<input id="tel" type="tel" required autocomplete="tel"></label>
       <label>E-mail (facultatif)<input id="mail" type="email" autocomplete="email"></label>
-      <label>Votre événement<select id="type"><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Événement professionnel</option><option>Location de matériel</option><option>Autre</option></select></label>
+      <label>Votre événement<select id="type" required><option value="">Choisissez votre événement</option><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Événement professionnel</option><option>Location de matériel</option><option>Autre</option></select></label>
       <label>Nombre d'invités<input id="invites" type="number" min="1" max="350" inputmode="numeric"></label>
       <label>Date de l'événement<input id="date" type="date"></label>
       <label>Jour de visite souhaité<input id="jour" type="date"></label>
-      <label class="large">Votre message<textarea id="message" rows="3"></textarea></label>
+      <label class="large">Votre message<textarea id="message" rows="7"></textarea></label>
       <p id="joint" class="large" hidden></p>
       <input id="miel" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="bouton large" id="envoyer" type="submit">Envoyer ma demande</button>
@@ -220,6 +220,7 @@
   <details><summary>Mentions légales</summary><p>J.D.C., SAS. 29 rue Lavoisier, 95220 Herblay. SIRET 793 442 823 00019. TVA FR85 793 442 823. Contact : jardindescolombes@gmail.com, 01 72 53 70 09.</p></details>
 </footer>
 
+<script src="devis/devis.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
