@@ -99,7 +99,7 @@ const creerDevis = async ({ numero, client, lignes, precisions, conditions = [] 
 
   // Conditions et signatures, gardées ensemble
   y += 4;
-  place(65 + conditions.length * 12);
+  place(65 + conditions.length * 16);
   titre('CONDITIONS & MODALITÉS');
   const yCaution = y + 6.9;
   fiche([
