@@ -68,12 +68,23 @@ dd { font: 600 clamp(2.2rem, 4vw, 3.2rem)/1.1 "Cormorant Garamond", Georgia, ser
 #prix + p { margin-top: 10px; }
 #tarifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; margin-top: 18px; }
 #tarifs dd { color: #1C4D2E; }
+#tarifs + .bouton { margin-top: 28px; color: #1C4D2E; }
 
 /* Services */
 #services { background: #EAF0E7; }
 #services .trois { margin-top: 44px; }
 #services img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 #services h3 { margin: 22px 0 8px; }
+#services article a { display: inline-block; margin-top: 8px; padding: 6px 0; color: #1C4D2E; font-weight: 500; text-underline-offset: 5px; }
+#services #exemples { margin-top: 64px; font-size: 2.1rem; scroll-margin-top: 100px; }
+.quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; }
+.quatre a { display: grid; align-content: start; background: #FFFFFF; text-decoration: none; transition: background .2s; }
+.quatre a:hover { background: #F7F9F5; }
+#services .quatre img { aspect-ratio: 1 / 1; object-position: top; border-bottom: 1px solid #D9E3D6; }
+.quatre b, .quatre small, .quatre span { padding: 0 16px; }
+.quatre b { margin-top: 14px; font-weight: 500; line-height: 1.35; }
+.quatre small { margin-top: 4px; color: #4F5647; }
+.quatre span { margin: 10px 0 16px; color: #1C4D2E; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
 
 /* Couleurs */
 #couleurs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
@@ -198,6 +209,7 @@ section, footer, #chiffres { position: relative; isolation: isolate; overflow: c
   #couleurs div { grid-column: 1 / -1; }
   #couleurs figure, #couleurs figure:nth-of-type(1) { grid-column: span 6; }
   #inclus { justify-content: flex-start; }
+  .quatre { grid-template-columns: 1fr 1fr; gap: 16px; }
   aside { position: static; }
 }
 @media (max-width: 600px) {
