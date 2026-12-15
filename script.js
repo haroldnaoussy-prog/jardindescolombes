@@ -141,6 +141,21 @@ $('envoyer').addEventListener('click', () => {
 
 const enClair = v => v ? new Date(v + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'à définir';
 
+// Salle seule : tarif de départ selon le jour, de dimanche à samedi
+const TARIFS = [2500, 2000, 2000, 2000, 2000, 2500, 3500];
+const jourChoisi = () => new Date($('date').value + 'T12:00');
+const tarifSalle = () => $('date').value ? TARIFS[jourChoisi().getDay()] : 2000;
+
+// Rappel sous les dates : tarif du jour choisi, ou règles de retrait du matériel
+const RETRAIT = "Retrait à Herblay : vous récupérez le matériel la veille de l'événement au plus tôt et vous le rendez le lendemain au plus tard. Le retour un dimanche est possible, sur demande auprès des responsables.";
+const rappeler = () => {
+  const texte = $('type').value === 'Location de matériel' ? RETRAIT
+    : $('date').value ? `Salle seule le ${jourChoisi().toLocaleDateString('fr-FR', { weekday: 'long' })} : à partir de ${euros(tarifSalle())} TTC.` : '';
+  $('rappel').textContent = texte;
+  $('rappel').hidden = !texte;
+};
+['type', 'date'].forEach(id => $(id).addEventListener('change', rappeler));
+
 // Message prérempli selon l'événement choisi
 const MODELES = {
   'Mariage': `Bonjour, nous nous marions et cherchons une salle pour notre réception.
@@ -169,8 +184,9 @@ Sonorisation et micro (oui ou non) :`,
   'Location de matériel': `Bonjour, je souhaite louer du matériel.
 Retrait à Herblay ou livraison :
 Adresse de livraison :
-Date de retrait ou de livraison :
-Date de retour :`,
+Date de retrait (la veille au plus tôt) ou de livraison :
+Date de retour (le lendemain au plus tard) :
+Retour un dimanche, sur demande (oui ou non) :`,
   'Autre': `Bonjour, je souhaite organiser :
 Repas assis ou cocktail :
 Services souhaités (traiteur, décoration, musique) :`
@@ -205,11 +221,11 @@ const lireDemande = numero => {
   };
 };
 
-// Devis : la salle au tarif de départ (sauf location de matériel), puis le matériel choisi
+// Devis : la salle au tarif de départ du jour (sauf location de matériel), puis le matériel choisi
 const contenuDevis = (d, numero) => {
   const location = d['Événement'] === 'Location de matériel';
   const lignes = [
-    ...(location ? [] : [{ nom: 'Location de la salle seule', note: 'Tarif de départ, à ajuster selon la date et les services choisis (traiteur, décoration, musique)', prix: 2000, q: 1 }]),
+    ...(location ? [] : [{ nom: 'Location de la salle seule', note: ($('date').value ? `Tarif de départ du ${jourChoisi().toLocaleDateString('fr-FR', { weekday: 'long' })}` : 'Tarif de départ en semaine (vendredi et dimanche 2 500 €, samedi 3 500 €)') + ', à ajuster selon les services choisis (traiteur, décoration, musique)', prix: tarifSalle(), q: 1 }]),
     ...choix()
   ];
   return {
@@ -222,6 +238,7 @@ const contenuDevis = (d, numero) => {
       ['Téléphone', d['Téléphone']],
       ['Email', $('mail').value || '—']
     ],
+    conditions: location ? [['Retrait et retour', 'En cas de retrait à Herblay : la veille de l’événement au plus tôt, retour le lendemain au plus tard. Retour un dimanche possible, sur demande auprès des responsables.']] : [],
     lignes: lignes.length ? lignes : [{ nom: 'Matériel à préciser avec le client', prix: 0, q: 0 }],
     precisions: precisions().filter(l => !/^(Société|Adresse de livraison) :/.test(l) && !Object.values(MODELES).some(m => m.startsWith(l)))
   };
@@ -263,6 +280,7 @@ $('demande').addEventListener('submit', async e => {
   try {
     await envoyer(envoi);
     $('demande').reset();
+    rappeler();
     quantites.forEach(c => c.value = 0);
     calculer();
     $('merci').textContent = `Merci ${demande['Nom']}, votre demande est bien partie. Nous vous rappelons au ${demande['Téléphone']}.`;

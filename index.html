@@ -47,7 +47,7 @@
   <div><dt>de salle climatisée</dt><dd>350 m²</dd></div>
   <div><dt>invités à table</dt><dd>250</dd></div>
   <div><dt>invités en cocktail</dt><dd>350</dd></div>
-  <div><dt>TTC, location de la salle seule</dt><dd>dès 2 000 €</dd></div>
+  <div><dt>TTC, salle seule en semaine</dt><dd>dès 2 000 €</dd></div>
 </dl>
 
 <section id="salle">
@@ -88,6 +88,12 @@
   <ul id="inclus">
     <li>Parking gratuit</li><li>Accès PMR</li><li>Cuisine pour le traiteur</li><li>Climatisation</li><li>Sonorisation</li><li>Espace jeux pour enfants</li>
   </ul>
+  <h3 id="prix">Tarifs de la salle seule, TTC</h3>
+  <dl id="tarifs">
+    <div><dt>du lundi au jeudi</dt><dd>dès 2 000 €</dd></div>
+    <div><dt>le vendredi et le dimanche</dt><dd>dès 2 500 €</dd></div>
+    <div><dt>le samedi</dt><dd>dès 3 500 €</dd></div>
+  </dl>
 </section>
 
 <section id="services">
@@ -166,11 +172,11 @@
 <section id="questions">
   <h2>Questions fréquentes</h2>
   <div>
-    <details open><summary>Combien coûte la location ?</summary><p>La salle seule se loue à partir de 2 000 € TTC. Le tarif dépend de la date, du nombre d'invités et des services choisis. Vous recevez un devis personnalisé après la visite.</p></details>
+    <details open><summary>Combien coûte la location ?</summary><p>La salle seule se loue à partir de 2 000 € TTC en semaine, 2 500 € le vendredi et le dimanche, et 3 500 € le samedi. Le tarif dépend ensuite du nombre d'invités et des services choisis. Vous recevez un devis personnalisé après la visite.</p></details>
     <details><summary>Peut-on venir avec son propre traiteur ?</summary><p>Oui. Le choix du traiteur est libre et une cuisine est à sa disposition. Vous pouvez aussi apporter vos boissons et votre gâteau. Si vous préférez tout confier à une seule équipe, nous proposons notre service traiteur.</p></details>
     <details><summary>Combien d'invités pouvez-vous recevoir ?</summary><p>Jusqu'à 250 personnes à table et 350 en format cocktail.</p></details>
     <details><summary>La décoration est-elle comprise ?</summary><p>Elle fait l'objet d'un devis à part, selon votre thème. Vous pouvez aussi décorer vous-même ou louer seulement quelques éléments dans la rubrique Matériel.</p></details>
-    <details><summary>Comment se passe la location de matériel ?</summary><p>Vous retirez le matériel à Herblay, ou nous étudions la livraison avec vous. Une pièce d'identité et une caution sont demandées. Le matériel se rend à la date prévue, et toute casse ou perte est facturée.</p></details>
+    <details><summary>Comment se passe la location de matériel ?</summary><p>Vous retirez le matériel à Herblay, ou nous étudions la livraison avec vous. Le retrait se fait la veille de l'événement au plus tôt, et le retour le lendemain au plus tard. Un retour le dimanche est possible, sur demande auprès des responsables. Une pièce d'identité et une caution sont demandées. Toute casse ou perte est facturée.</p></details>
     <details><summary>Comment venir ?</summary><p>En voiture, par l'A15, sortie 5.1 en venant de Paris : nous sommes à moins d'un kilomètre, et le parking est gratuit. En train, la gare SNCF est à 2 km. Des hôtels Première Classe et B&amp;B se trouvent à proximité pour vos invités.</p></details>
     <details><summary>Comment régler ?</summary><p>Par carte bancaire, en espèces ou par virement. Pour la location de matériel, une caution est demandée : son montant est fixé sur le devis, selon les quantités louées.</p></details>
   </div>
@@ -195,6 +201,7 @@
       <label>Nombre d'invités<input id="invites" type="number" min="0" max="350" step="10" inputmode="numeric"></label>
       <label>Date de l'événement<input id="date" type="date"></label>
       <label>Jour de visite souhaité<input id="jour" type="date"></label>
+      <p id="rappel" class="large" role="status" hidden></p>
       <label class="large">Votre message<textarea id="message" rows="7"></textarea></label>
       <p id="joint" class="large" hidden></p>
       <input id="miel" tabindex="-1" autocomplete="off" aria-hidden="true">

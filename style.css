@@ -48,7 +48,7 @@ h1 { font-size: clamp(3rem, 7.2vw, 5.8rem); line-height: .98; }
 
 /* Chiffres */
 #chiffres { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 28px; padding-block: 44px; background: #1C4D2E; color: #FFFFFF; }
-#chiffres div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+#chiffres div, #tarifs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 dd { font: 600 clamp(2.2rem, 4vw, 3.2rem)/1.1 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; white-space: nowrap; }
 
 /* Salle */
@@ -64,6 +64,9 @@ dd { font: 600 clamp(2.2rem, 4vw, 3.2rem)/1.1 "Cormorant Garamond", Georgia, ser
 #fleches button { width: 52px; height: 52px; border: 0; background: #1C4D2E; color: #FFFFFF; font-size: 1.3rem; cursor: pointer; }
 #fleches button:hover { background: #123A22; }
 #inclus { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 52px; padding-top: 24px; border-top: 1px solid #D9E3D6; color: #1C4D2E; font-weight: 500; }
+#prix { margin-top: 52px; font-size: 1.6rem; color: #1C4D2E; }
+#tarifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; margin-top: 18px; }
+#tarifs dd { color: #1C4D2E; }
 
 /* Services */
 #services { background: #EAF0E7; }
@@ -141,7 +144,7 @@ form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1
 label { display: grid; gap: 6px; font-size: .95rem; font-weight: 500; }
 label input, label select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #B9C7B5; border-radius: 2px; background: #FFFFFF; font-size: 1rem; font-weight: 400; }
 .large { grid-column: 1 / -1; }
-#joint, #merci { padding: 12px 16px; background: #EAF0E7; }
+#joint, #merci, #rappel { padding: 12px 16px; background: #EAF0E7; }
 #merci { font-weight: 500; color: #1C4D2E; }
 #miel { position: absolute; left: -9999px; }
 #envoyer:disabled { opacity: .65; cursor: wait; }
@@ -176,6 +179,7 @@ footer details p { margin-top: 8px; }
   aside { position: static; }
 }
 @media (max-width: 600px) {
+  #tarifs { grid-template-columns: 1fr; }
   body { font-size: 16px; }
   .trois { grid-template-columns: 1fr; gap: 36px; }
   .logo span { font-size: 1.15rem; }
