@@ -99,12 +99,20 @@ const compteur = nom => `<div class="qte">
       <input id="q${i++}" type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Quantité : ${nom}">
       <button type="button" data-pas="1" aria-label="Ajouter : ${nom}">+</button>
     </div>`;
-$('liste').innerHTML = Object.entries(materiel).map(([groupe, lignes]) => `<h3>${groupe}</h3><div class="rayon">` + lignes.map(([nom, prix, unite, image, tailles]) => `
+$('liste').innerHTML = Object.entries(materiel).map(([groupe, lignes]) => `<details open><summary><h3>${groupe}</h3><small></small></summary><div class="rayon">` + lignes.map(([nom, prix, unite, image, tailles]) => `
   <div class="ligne">
     <img src="images/mat-${image}.jpg" alt="" loading="lazy">
     <p><b>${nom}</b><small>${euros(prix)} ${unite}${comprise(nom) ? `, compris${nom[0] === 'M' ? '' : 'e'} avec la salle` : ''}</small></p>
     ${tailles ? tailles.map(t => `<div class="taille"><span>${t}</span>${compteur(`${nom}, ${t}`)}</div>`).join('') : compteur(nom)}
-  </div>`).join('') + '</div>').join('');
+  </div>`).join('') + '</div></details>').join('');
+
+// Téléphone : catégories repliées ; ordinateur : tout reste ouvert
+const petit = matchMedia('(max-width: 860px)');
+const groupes = [...document.querySelectorAll('#liste details')];
+const replier = () => groupes.forEach(g => { g.open = !petit.matches; g.firstChild.tabIndex = petit.matches ? 0 : -1; });
+petit.addEventListener('change', replier);
+replier();
+$('liste').addEventListener('click', e => { if (!petit.matches && e.target.closest('summary')) e.preventDefault(); });
 
 const quantites = [...document.querySelectorAll('.qte input')];
 const choix = () => articles.map(([nom, prix], n) => ({ nom, prix: comprise(nom) && avecSalle() ? 0 : prix, q: Math.min(999, Math.max(0, parseInt(quantites[n].value) || 0)) })).filter(a => a.q);
@@ -114,7 +122,14 @@ const somme = () => choix().reduce((t, a) => t + a.prix * a.q, 0);
 const calculer = () => {
   const liste = choix();
   $('panier').innerHTML = liste.map(a => `<li>${a.nom} × ${a.q}<span>${cout(a)}</span></li>`).join('') || '<li>Aucun article pour le moment</li>';
-  $('total').textContent = 'Total : ' + euros(somme());
+  $('total').textContent = $('barre-total').textContent = 'Total : ' + euros(somme());
+  $('barre-nombre').textContent = liste.length ? `${liste.length} article${liste.length > 1 ? 's' : ''} choisi${liste.length > 1 ? 's' : ''}` : 'Aucun article pour le moment';
+  $('barre').lastChild.hidden = !liste.length;
+  groupes.forEach((g, n) => {
+    const pris = [...g.querySelectorAll('input')].filter(c => parseInt(c.value) > 0).length, lignes = Object.values(materiel)[n];
+    g.querySelector('summary small').textContent = pris ? `${pris} choisi${pris > 1 ? 's' : ''}` : `${lignes.length} article${lignes.length > 1 ? 's' : ''}, dès ${euros(Math.min(...lignes.map(l => l[1])))}`;
+    g.classList.toggle('pris', pris > 0);
+  });
   $('vider').hidden = $('joint').hidden = !liste.length;
   $('joint').textContent = `Matériel joint à la demande : ${liste.map(a => `${a.q} × ${a.nom}${a.prix ? '' : ' (compris avec la salle)'}`).join(' ; ')}. Total indicatif : ${euros(somme())}.`;
   $('pret').hidden = true;

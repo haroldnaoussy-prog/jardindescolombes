@@ -3,9 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le Jardin des Colombes</title>
+  <title>Salle de réception à Herblay (95) | Le Jardin des Colombes</title>
   <meta name="claude:search" content="Site vitrine du Jardin des Colombes, salle de réception à Herblay dans le Val-d'Oise. On y découvre la salle et la terrasse, les services, le matériel à louer avec un total calculé en direct, et on envoie une demande de visite. Style vert profond et blanc, vidéo plein écran à l'accueil, titres en Cormorant Garamond.">
-  <meta name="description" content="Salle de réception à Herblay (95) : 350 m², jusqu'à 250 invités assis, terrasse, jardin, traiteur, décoration et location de matériel.">
+  <meta name="description" content="Louez une salle de 350 m² à Herblay, dans le Val-d'Oise, pour votre mariage, anniversaire ou baptême. 250 invités à table, terrasse et jardin, dès 2 000 € TTC.">
+  <link rel="canonical" href="https://haroldnaoussy-prog.github.io/jardindescolombes/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Le Jardin des Colombes">
+  <meta property="og:title" content="Salle de réception à Herblay (95) | Le Jardin des Colombes">
+  <meta property="og:description" content="Louez une salle de 350 m² à Herblay, dans le Val-d'Oise, pour votre mariage, anniversaire ou baptême. 250 invités à table, terrasse et jardin, dès 2 000 € TTC.">
+  <meta property="og:url" content="https://haroldnaoussy-prog.github.io/jardindescolombes/">
+  <meta property="og:image" content="https://haroldnaoussy-prog.github.io/jardindescolombes/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La salle du Jardin des Colombes dressée pour une réception">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -152,8 +164,11 @@
   <h2>Louer du matériel</h2>
   <p>Pour une réception ici ou ailleurs. Indiquez vos quantités, le total se calcule au fur et à mesure.</p>
   <div class="deux">
-    <div id="liste"></div>
-    <aside>
+    <div>
+      <div id="liste"></div>
+      <div id="barre"><p><b id="barre-total"></b><span id="barre-nombre"></span></p><a class="bouton clair" href="#selection">Voir ma sélection</a></div>
+    </div>
+    <aside id="selection">
       <h3>Votre sélection</h3>
       <ul id="panier"></ul>
       <p id="total" aria-live="polite"></p>
