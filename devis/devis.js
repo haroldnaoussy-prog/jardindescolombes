@@ -105,7 +105,7 @@ const creerDevis = async ({ numero, client, lignes, precisions }) => {
   fiche([
     ['Acompte à la signature', !total ? 'À préciser' : total < 50 ? 'Pas d’acompte, total inférieur à 50 €' : `50 % du montant total, soit ${prix(total / 2)} pour réserver`],
     ['Caution', ''],
-    ['Mode de règlement', 'Espèces ou virement bancaire']
+    ['Mode de règlement', 'Carte bancaire, espèces ou virement']
   ]);
   const caution = new jspdf.AcroForm.TextField();
   Object.assign(caution, { fieldName: 'caution', Rect: [64, yCaution + .5, 60, 5.6], fontSize: 10.5, fontName: 'helvetica', value: '' });
